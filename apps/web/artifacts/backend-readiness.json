@@ -1,0 +1,27 @@
+{
+  "checked_at_utc": "2026-10-10T02:50:00.947288+00:00",
+  "backend_main_commit": "39ba53024e9a1940ee911bd40396d2e782895b37",
+  "inspection": "Static route audit only; not live integration",
+  "available_routes": [
+    "DELETE /api/v1/profiles/sessions/{session_id}",
+    "DELETE /api/v1/saved/{scheme_id}",
+    "GET /api/v1/admin/staging-schemes/search",
+    "GET /api/v1/guidance/{scheme_id}",
+    "GET /api/v1/saved",
+    "GET /api/v1/schemes",
+    "GET /api/v1/schemes/{scheme_id}",
+    "GET /health",
+    "POST /api/v1/admin/scheme-versions/{version_id}/publish",
+    "POST /api/v1/admin/scheme-versions/{version_id}/review",
+    "POST /api/v1/admin/staging-schemes/ask",
+    "POST /api/v1/matches",
+    "POST /api/v1/profiles/answers",
+    "POST /api/v1/profiles/extract",
+    "POST /api/v1/profiles/sessions",
+    "POST /api/v1/questions/next",
+    "POST /api/v1/saved"
+  ],
+  "missing_core_routes": [],
+  "live_api_url_provided": false,
+  "live_smoke_test_passed": false
+}

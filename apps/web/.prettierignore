@@ -1,0 +1,11 @@
+node_modules
+.next
+.next-mock
+.impeccable
+package-lock.json
+next-env.d.ts
+test-results
+playwright-report
+artifacts
+AGENTS.md
+src/lib/api/fixtures

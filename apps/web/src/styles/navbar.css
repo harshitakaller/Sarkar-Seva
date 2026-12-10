@@ -1,0 +1,412 @@
+/* Site navigation: sticky glass bar, three primary links, language, CTA, mobile drawer.
+   Colours come from the theme tokens in globals.css (teal #a04100 on Sidecar Yellow). */
+
+.site-header {
+  --nav-height: 72px;
+  --nav-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--nav-height);
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  transition:
+    background-color 220ms var(--nav-ease),
+    border-color 220ms var(--nav-ease),
+    box-shadow 220ms var(--nav-ease);
+}
+/* Once content scrolls under the bar it firms up, so text behind it never competes. */
+.site-header[data-scrolled] {
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--ink) 12%, transparent);
+  box-shadow: 0 10px 24px -20px color-mix(in srgb, var(--ink) 45%, transparent);
+}
+@supports not (backdrop-filter: blur(16px)) {
+  .site-header,
+  .site-header[data-scrolled] {
+    background: var(--surface);
+  }
+}
+
+.site-header-inner {
+  display: grid;
+  /* auto-1fr-auto, not 1fr-auto-1fr: equal side columns waste the width the
+     longest translations need. The nav centres itself in the middle track. */
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  height: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 32px;
+}
+.site-brand {
+  justify-self: start;
+  min-height: 44px;
+  color: var(--ink);
+  border-radius: 12px;
+}
+
+/* ---------- Primary links ---------- */
+.site-nav {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.site-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 14px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 200ms var(--nav-ease);
+}
+.site-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--primary);
+  opacity: 0;
+  transform: scaleX(0.4);
+  transition:
+    opacity 200ms var(--nav-ease),
+    transform 220ms var(--nav-ease);
+}
+.site-nav-link:hover {
+  color: var(--ink);
+}
+.site-nav-link:hover::after {
+  opacity: 0.35;
+  transform: scaleX(1);
+}
+.site-nav-link[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.site-nav-link[aria-current="page"]::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* ---------- Right side ---------- */
+.site-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.site-auth-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 6px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 0;
+  background: transparent;
+  transition: color 200ms var(--nav-ease);
+}
+.site-auth-link:hover,
+.site-auth-link[aria-current="page"] {
+  color: var(--primary);
+}
+.site-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 20px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 14%, transparent);
+  transition:
+    background-color 200ms var(--nav-ease),
+    box-shadow 200ms var(--nav-ease);
+}
+.site-cta:hover {
+  background: var(--primary-hover);
+  box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--primary) 55%, transparent);
+}
+.site-cta-arrow {
+  transition: transform 200ms var(--nav-ease);
+}
+.site-cta:hover .site-cta-arrow {
+  transform: translateX(3px);
+}
+.site-menu-button {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: var(--ink);
+  background: transparent;
+  transition: background-color 200ms var(--nav-ease);
+}
+.site-menu-button:hover {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+/* ---------- Language selector ---------- */
+.language-switcher {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  color: var(--ink);
+  transition: border-color 200ms var(--nav-ease, ease);
+}
+.language-switcher:hover {
+  border-color: color-mix(in srgb, var(--ink) 28%, transparent);
+}
+.language-switcher[data-pending] {
+  opacity: 0.7;
+}
+.language-switcher select {
+  appearance: none;
+  height: 100%;
+  padding: 0 32px 0 34px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.language-switcher select:focus {
+  outline: none;
+}
+.language-switcher-globe,
+.language-switcher-chevron {
+  position: absolute;
+  pointer-events: none;
+  color: var(--primary);
+}
+.language-switcher-globe {
+  left: 12px;
+}
+.language-switcher-chevron {
+  right: 12px;
+  color: var(--muted);
+}
+
+/* One focus treatment for every control in the bar and drawer. */
+.site-header :is(a, button):focus-visible,
+.site-drawer :is(a, button):focus-visible,
+.language-switcher:has(select:focus-visible) {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* ---------- Mobile drawer ---------- */
+.site-drawer {
+  margin: 0 0 0 auto;
+  padding: 0;
+  width: min(88vw, 380px);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border: none;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: -24px 0 48px -28px color-mix(in srgb, var(--ink) 45%, transparent);
+  transform: translateX(100%);
+  transition:
+    transform 260ms var(--nav-ease),
+    overlay 260ms allow-discrete,
+    display 260ms allow-discrete;
+}
+.site-drawer[open] {
+  transform: none;
+}
+@starting-style {
+  .site-drawer[open] {
+    transform: translateX(100%);
+  }
+}
+.site-drawer::backdrop {
+  background: color-mix(in srgb, var(--ink) 0%, transparent);
+  transition:
+    background-color 260ms var(--nav-ease),
+    overlay 260ms allow-discrete,
+    display 260ms allow-discrete;
+}
+.site-drawer[open]::backdrop {
+  background: color-mix(in srgb, var(--ink) 40%, transparent);
+}
+@starting-style {
+  .site-drawer[open]::backdrop {
+    background: color-mix(in srgb, var(--ink) 0%, transparent);
+  }
+}
+.site-drawer-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 100%;
+  padding: 12px 20px max(24px, env(safe-area-inset-bottom));
+}
+.site-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.site-drawer-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.site-drawer .site-drawer-close {
+  display: inline-grid;
+  margin-right: -8px;
+}
+.site-drawer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.site-drawer-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding-inline: 12px 4px;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  transition:
+    color 200ms var(--nav-ease),
+    box-shadow 200ms var(--nav-ease);
+}
+.site-drawer-link svg {
+  color: var(--muted);
+  transition: transform 200ms var(--nav-ease);
+}
+.site-drawer-link:hover svg {
+  transform: translateX(3px);
+}
+.site-drawer-link[aria-current="page"] {
+  color: var(--primary);
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+.site-drawer-language {
+  display: none;
+  align-self: flex-start;
+}
+.site-cta-block {
+  margin-top: auto;
+  width: 100%;
+  min-height: 52px;
+  font-size: 16px;
+}
+html.nav-locked {
+  overflow: hidden;
+}
+
+/* ---------- Breakpoints ---------- */
+/* Three links, the selector and the CTA need ~1100px in Kannada; tighten first. */
+@media (max-width: 1279px) {
+  .site-header-inner {
+    gap: 16px;
+    padding-inline: 24px;
+  }
+  .site-nav {
+    gap: 0;
+  }
+  .site-nav-link {
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+  .site-nav-link::after {
+    left: 10px;
+    right: 10px;
+  }
+  .site-cta {
+    padding-inline: 16px;
+    font-size: 14px;
+  }
+}
+/* Tablets and phones use the drawer: the full bar cannot fit every language below 1024px. */
+@media (max-width: 1023px) {
+  .site-header {
+    --nav-height: 64px;
+  }
+  .site-header-inner {
+    grid-template-columns: 1fr auto;
+    padding-inline: 16px;
+  }
+  .site-nav,
+  .site-actions > .site-auth-link,
+  .site-actions > .site-cta {
+    display: none;
+  }
+  .site-actions {
+    gap: 4px;
+  }
+  .site-menu-button {
+    display: inline-grid;
+  }
+}
+/* The language selector stays in the bar only while it fits beside the logo. */
+@media (max-width: 359px) {
+  .site-actions > .site-language {
+    display: none;
+  }
+  .site-drawer-language {
+    display: inline-flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .site-nav-link,
+  .site-nav-link::after,
+  .site-cta,
+  .site-cta-arrow,
+  .site-menu-button,
+  .language-switcher,
+  .site-drawer,
+  .site-drawer::backdrop,
+  .site-drawer-link,
+  .site-drawer-link svg {
+    transition: none;
+  }
+  .site-cta:hover .site-cta-arrow,
+  .site-drawer-link:hover svg {
+    transform: none;
+  }
+}
+
+/* Leave room for translated dashboard/account labels on small laptops.
+   Discover remains in the primary navigation and opens the same finder. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .site-actions > .site-cta {
+    display: none;
+  }
+}

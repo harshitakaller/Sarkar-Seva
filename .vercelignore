@@ -1,0 +1,15 @@
+# Upload only the frontend source from this monorepo.
+services/
+data/
+docs/
+artifacts/
+.git/
+**/.env*
+**/.vercel/
+**/node_modules/
+**/.next/
+**/.next-mock/
+**/.next-recovery/
+**/test-results/
+**/playwright-report/
+**/*.log
